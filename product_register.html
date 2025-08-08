@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Al Sad Ornob – Product Registration</title>
+  <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+  <style>
+    .layout{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}}
+    .errors{border:1px solid #e33;background:#fff5f5;padding:1rem;border-radius:8px}
+    .errors h3{margin:0 0 .5rem 0}
+    .ok{border:1px solid #1a7;background:#f3fff6}
+  </style>
+</head>
+<body>
+<header><h1>Register a Product</h1></header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="honesty.html">Honesty</a>
+  <a href="product_register.html">Register Product</a>
+  <a href="reflection.html">Reflection</a>
+</nav>
+
+<main class="layout">
+  <section>
+    <form name="signup" id="signup" method="post" action="https://httpbin.org/post" target="_blank" novalidate>
+      <input type="hidden" name="FullName" value="Al Sad Ornob">
+      <input type="hidden" name="studentId" value="130207236">
+
+      <label>Product ID (8 digits)<input name="pid" required></label>
+      <label>Product Description<textarea name="desc" minlength="20" required></textarea></label>
+      <label>Price (1–999)<input name="price" required></label>
+      <label>Supplier Username<input name="username" required></label>
+
+      <fieldset>
+        <legend>Supplier Status (choose at least one)</legend>
+        <label><input type="checkbox" name="status" value="New Supplier"> New Supplier</label>
+        <label><input type="checkbox" name="status" value="Contract Signed"> Contract Signed</label>
+        <label><input type="checkbox" name="status" value="Quality Tested"> Quality Tested</label>
+      </fieldset>
+
+      <label>Supplier Email<input type="email" name="email" required></label>
+
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </form>
+  </section>
+
+  <aside class="errors" id="errorBox">
+    <h3>Form Errors</h3>
+    <ul id="errorList"><li>No errors yet.</li></ul>
+  </aside>
+</main>
+
+<footer>
+  <p>&copy; 2025 Al Sad Ornob</p>
+  <p>GitHub (A5 files only): <a href="https://github.com/asornob/web222-assignment6" target="_blank">https://github.com/asornob/web222-assignment6</a></p>
+</footer>
+
+<script>
+const form = document.getElementById('signup');
+const errorBox = document.getElementById('errorBox');
+const errorList = document.getElementById('errorList');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const errors = [];
+  const pid = form.pid.value.trim();
+  const desc = form.desc.value.trim();
+  const price = form.price.value.trim();
+  const username = form.username.value.trim();
+  const email = form.email.value.trim();
+  const statuses = Array.from(form.querySelectorAll('input[name="status"]:checked'));
+
+  if(!/^\d{8}$/.test(pid)) errors.push("Product ID must be exactly 8 digits.");
+  if(desc.length < 20) errors.push("Description must be at least 20 characters.");
+  if(!/^[1-9]\\d{0,2}$/.test(price)) errors.push("Price must be 1–999 without decimals.");
+  if(!/^[A-Za-z][A-Za-z0-9_]{3,}$/.test(username)) errors.push("Username must start with a letter, min 4 chars.");
+  if(statuses.length === 0) errors.push("Select at least one Supplier Status.");
+  if(!form.email.checkValidity()) errors.push("Enter a valid email.");
+
+  errorList.innerHTML = "";
+  if(errors.length){
+    errors.forEach(msg => { let li=document.createElement('li'); li.textContent=msg; errorList.appendChild(li); });
+  } else {
+    alert("Form valid! Submitting...");
+    form.submit();
+  }
+});
+</script>
+</body>
+</html>
